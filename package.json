@@ -1,13 +1,28 @@
 {
   "name": "@euthyna/sdk",
   "version": "0.5.0",
-  "private": true,
+  "description": "Euthyna accounts from TypeScript: owner actions, agents acting within their roles, Bitcoin, PSBT, Solana and EIP-712.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Euthyna-wallets/euthyna-sdk.git"
+  },
+  "homepage": "https://docs.euthyna.io/sdks/",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
-    "prepare": "tsc -p tsconfig.json"
+    "prepare": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
     "@noble/curves": "2.4.0",
@@ -15,8 +30,9 @@
     "viem": "2.58.10"
   },
   "devDependencies": {
-    "tsx": "^4.19.4",
-    "vitest": "^4.1.12"
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

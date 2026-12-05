@@ -1,4 +1,4 @@
 import { configDefaults, defineConfig } from "vitest/config";
 
-// Vitest 4 no longer skips dist/ by default: run the sources, not the compiled copies.
+// Run the sources, not the compiled copies in dist/.
 export default defineConfig({ test: { exclude: [...configDefaults.exclude, "**/dist/**"] } });
